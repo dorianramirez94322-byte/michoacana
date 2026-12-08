@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Michoacana - Productos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>PALETERIA LA MICHOACANA</h1>
+    </header>
+    <main>
+        <h2>Nuestros productos</h2>
+        <p>PROMOCION MARTES Y JUEVES - 2x1 en paletas de agua</p>
+        <div id="carrito">
+            <h3>Carrito</h3>
+            <ul id="lista-carrito"></ul>
+            <p><strong>Total: $<span id="total">0</span></strong></p>
+            <button onclick="vaciarCarrito()">Vaciar carrito</button>
+            <button onclick="comprar()">Comprar</button>
+        </div>
+        <table>
+            <tr><th>Producto</th><th>Descripción</th><th>Precio</th><th>Agregar</th></tr>
+            <tr><td>Paleta de Fresa (Agua)</td><td>Dulce y refrescante, hecha con fresa natural.</td><td>$25</td><td><button onclick="agregar('Paleta de Fresa (Agua)', 25)">Agregar</button></td></tr>
+            <tr><td>Paleta de Mango (Agua)</td><td>Mango maduro, dulce y fresquito.</td><td>$25</td><td><button onclick="agregar('Paleta de Mango (Agua)', 25)">Agregar</button></td></tr>
+            <tr><td>Paleta de Coco (Leche)</td><td>Cremosa, con coco natural y toque dulce.</td><td>$30</td><td><button onclick="agregar('Paleta de Coco (Leche)', 30)">Agregar</button></td></tr>
+            <tr><td>Paleta de Chocolate (Leche)</td><td>Cremosa y chocolatosa, la favorita.</td><td>$30</td><td><button onclick="agregar('Paleta de Chocolate (Leche)', 30)">Agregar</button></td></tr>
+            <tr><td>Nieve de Limón</td><td>Ácida y refrescante, ideal para el calor.</td><td>$35</td><td><button onclick="agregar('Nieve de Limón', 35)">Agregar</button></td></tr>
+            <tr><td>Nieve de Uva</td><td>Dulce, frutal y muy refrescante.</td><td>$35</td><td><button onclick="agregar('Nieve de Uva', 35)">Agregar</button></td></tr>
+            <tr><td>Helado de Chocolate</td><td>Helado cremoso con sabor a chocolate.</td><td>$40</td><td><button onclick="agregar('Helado de Chocolate', 40)">Agregar</button></td></tr>
+            <tr><td>Helado de Vainilla</td><td>Clásico, cremoso y suave.</td><td>$40</td><td><button onclick="agregar('Helado de Vainilla', 40)">Agregar</button></td></tr>
+            <tr><td>Helado de Fresa</td><td>Cremoso con fresa natural.</td><td>$40</td><td><button onclick="agregar('Helado de Fresa', 40)">Agregar</button></td></tr>
+            <tr><td>Paleta de Tamarindo con Chile</td><td>Agridulce con toque picosito.</td><td>$28</td><td><button onclick="agregar('Paleta de Tamarindo con Chile', 28)">Agregar</button></td></tr>
+        </table>
+        <div id="formulario">
+            <h2>Datos para tu pedido</h2>
+            <form onsubmit="confirmarPedido(event)">
+                <label>Nombre:</label><br>
+                <input type="text" id="nombre" required><br><br>
+                <label>Correo:</label><br>
+                <input type="email" id="correo" required><br><br>
+                <label>Número:</label><br>
+                <input type="tel" id="numero" required><br><br>
+                <label>Dirección:</label><br>
+                <input type="text" id="direccion" required><br><br>
+                <div class="pago">
+                    <p><b>Modo de pago:</b></p>
+                    <label><input type="radio" name="pago" value="Efectivo" onclick="mostrarTarjeta(false)" checked> Efectivo</label>
+                    <label><input type="radio" name="pago" value="Tarjeta" onclick="mostrarTarjeta(true)"> Tarjeta</label>
+                </div>
+                <br>
+                <div id="datos-tarjeta">
+                    <label>Número de tarjeta:</label><br>
+                    <input type="text" id="num-tarjeta" placeholder="1234 5678 9012 3456"><br><br>
+                    <label>Vencimiento:</label><br>
+                    <input type="text" id="vencimiento" placeholder="MM/AA"><br><br>
+                    <label>CVV:</label><br>
+                    <input type="text" id="cvv" placeholder="123"><br><br>
+                </div>
+                <div id="pago-efectivo">
+                    <label>¿Con cuánto vas a pagar?</label><br>
+                    <input type="number" id="monto-pago" placeholder="Ej: 100"><br><br>
+                </div>
+                <p><strong>Total a pagar: $<span id="total-form">0</span></strong></p>
+                <button type="submit">Confirmar pedido</button>
+                <button type="button" onclick="cancelarPedido()">Cancelar</button>
+            </form>
+            <div id="ticket">
+                <h3>LA MICHOACANA</h3>
+                <p id="ticket-contenido"></p>
+                <button type="button" onclick="cerrarTicket()">Cerrar ticket</button>
+            </div>
+        </div>
+        <h2>Disfruta nuestros productos</h2>
+        <img src="imagenes/producto.jfif" alt="Nuestros productos">
+        <h2>Menú</h2>
+        <ul>
+            <li><a href="pagina1.html">Inicio</a></li>
+            <li><a href="pagina2.html">Nuestra historia</a></li>
+            <li><a href="pagina3.html">Productos</a></li>
+            <li><a href="pagina4.html">Galeria</a></li>
+            <li><a href="pagina5.html">Contacto</a></li>
+        </ul>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
